@@ -15,6 +15,7 @@ static void putchar(char c);
 static char getchar(void);
 static unsigned short get_key_raw(void);
 static void print(const char* s);
+static void print_int(int n);
 static void set_cursor(unsigned char x, unsigned char y);
 static void clear_screen(void);
 static int strcmp(const char* s1, const char* s2);
@@ -124,6 +125,32 @@ static char getchar(void) { return (char)(get_key_raw() & 0xFF); }
 
 static void print(const char* s) { while (*s) putchar(*s++); }
 
+static void print_int(int n) {
+    char buf[12];
+    int i = 0;
+    unsigned int u;
+
+    if (n < 0) {
+        putchar('-');
+        u = (unsigned int)(-(n + 1)) + 1u;
+    } else {
+        u = (unsigned int)n;
+    }
+
+    if (u == 0) {
+        putchar('0');
+        return;
+    }
+
+    while (u > 0 && i < (int)sizeof(buf)) {
+        buf[i++] = (char)('0' + (u % 10u));
+        u /= 10u;
+    }
+
+    while (i > 0) {
+        putchar(buf[--i]);
+    }
+}
 static void set_cursor(unsigned char x, unsigned char y) {
     __asm__ __volatile__(
         "movb $0x02, %%ah\n\tmovb $0, %%bh\n\tint $0x10"
