@@ -1,4 +1,4 @@
-﻿/* kernel.c — Base v0.4
+﻿/* kernel.c — Base v0.4 */
 
 /* Declarações do Hardware / I/O */
 static void outb(unsigned short port, unsigned char val);
